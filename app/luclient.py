@@ -159,6 +159,9 @@ def brick_list():
 def dir_listing(req_path):
     # Joining the base and the requested path
     rel_path = pathlib.Path(str(pathlib.Path(f"{current_app.config['CACHE_LOCATION']}/{req_path}").resolve()))
+    cache_root = pathlib.Path(current_app.config['CACHE_LOCATION']).resolve()
+    if rel_path != cache_root and cache_root not in rel_path.parents:
+        return abort(404)
     # Return 404 if path doesn't exist
     if not rel_path.exists():
         return abort(404)
